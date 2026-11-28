@@ -19,14 +19,6 @@ setup(
     long_description=read('README.md'),
     long_description_content_type='text/markdown',
     keywords='django cache markdown field',
-    tests_require=[
-        'pytest',
-        'pytest-django',
-        'pytest-mock',
-        'django',
-        'django-composite-field',
-        'django-markdownx'
-    ],
     install_requires=[
         'django',
         'django-composite-field',

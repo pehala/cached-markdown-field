@@ -23,4 +23,3 @@ jobs:
         TWINE_PASSWORD: ${{ secrets.PYPI_PASSWORD }}
       run: |
         make upload
-        twine upload dist/*
