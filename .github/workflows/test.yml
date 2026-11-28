@@ -1,26 +1,29 @@
-name: Python package
+name: Tests
 
 on:
+  push:
+    branches: [main]
   pull_request:
-    branches:
-    - main
 
 jobs:
-  build:
+  lint:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v5
+      - uses: astral-sh/setup-uv@v6
+      - run: uv run ruff check .
+      - run: uv run ruff format --check .
 
+  test:
     runs-on: ubuntu-latest
     strategy:
+      fail-fast: false
       matrix:
-        python: [3.9]
-
+        include:
+          - { python: "3.10", django: "4.2" }
+          - { python: "3.13", django: "5.2" }
+          - { python: "3.14", django: "6.0" }
     steps:
-      - uses: actions/checkout@v2
-      - name: Setup Python
-        uses: actions/setup-python@v2
-        with:
-          python-version: ${{ matrix.python }}
-      - name: Install Tox and any other packages
-        run: pip install tox
-      - name: Run Tox
-        # Run tox using the version of Python in `PATH`
-        run: tox -e py
+      - uses: actions/checkout@v5
+      - uses: astral-sh/setup-uv@v6
+      - run: uv run --isolated --python ${{ matrix.python }} --with "django~=${{ matrix.django }}.0" pytest
