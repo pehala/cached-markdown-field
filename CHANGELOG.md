@@ -11,7 +11,8 @@
   so the preview and the stored HTML match. `compiler` also accepts a dotted path. It is looked up on every
   rendering, so a compiler chosen by settings is followed.
 - Requires Python 3.10+, Django 4.2+ and django-markdownx 4.0+.
-- Built and published with uv; releases use PyPI trusted publishing.
+- Built and published with uv. A pushed version tag publishes to PyPI with trusted publishing and creates the
+  GitHub release with the changelog section as its notes.
 
 ### Fixed
 - Reading HTML that was not cached yet no longer saves the whole model (or inserts an unsaved one); only the

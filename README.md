@@ -124,4 +124,12 @@ uv run pytest
 uv run ruff check . && uv run ruff format --check .
 ```
 
-Publishing a GitHub release builds the package and uploads it to PyPI with trusted publishing.
+To release, add a `## <version>` section to `CHANGELOG.md`, set the version (`uv version 1.2.3`), commit, then tag
+and push:
+
+```shell
+git tag 1.2.3 && git push origin 1.2.3
+```
+
+The release workflow checks that the tag matches the version, runs the tests, publishes to PyPI with trusted
+publishing and creates the GitHub release with the changelog section as its notes.
