@@ -1,11 +1,11 @@
 from django.forms import ModelForm
 
-from test_app.models import Bracketed, VerboseNameAndHelpDescription
+from test_app.models import Article, Bracketed
 
 
-class DescriptionForm(ModelForm):
+class ArticleForm(ModelForm):
     class Meta:
-        model = VerboseNameAndHelpDescription
+        model = Article
         fields = "__all__"
 
 

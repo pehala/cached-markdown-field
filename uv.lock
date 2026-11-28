@@ -37,12 +37,11 @@ wheels = [
 
 [[package]]
 name = "cached-markdown-field"
-version = "0.2.0"
+version = "1.0.0"
 source = { editable = "." }
 dependencies = [
     { name = "django", version = "5.2.19", source = { registry = "https://pypi.org/simple" }, marker = "python_full_version < '3.12'" },
     { name = "django", version = "6.1.3", source = { registry = "https://pypi.org/simple" }, marker = "python_full_version >= '3.12'" },
-    { name = "django-composite-field" },
     { name = "django-markdownx" },
 ]
 
@@ -56,7 +55,6 @@ dev = [
 [package.metadata]
 requires-dist = [
     { name = "django", specifier = ">=4.2" },
-    { name = "django-composite-field", specifier = ">=2.0" },
     { name = "django-markdownx", specifier = ">=4.0" },
 ]
 
@@ -113,19 +111,6 @@ wheels = [
 ]
 
 [[package]]
-name = "django-composite-field"
-version = "2.0.1"
-source = { registry = "https://pypi.org/simple" }
-dependencies = [
-    { name = "django", version = "5.2.19", source = { registry = "https://pypi.org/simple" }, marker = "python_full_version < '3.12'" },
-    { name = "django", version = "6.1.3", source = { registry = "https://pypi.org/simple" }, marker = "python_full_version >= '3.12'" },
-]
-sdist = { url = "https://files.pythonhosted.org/packages/ee/02/148add06846c2ab3c80e2f4181fb562b08bec026092f8e50a05b7593304a/django_composite_field-2.0.1.tar.gz", hash = "sha256:57be0caf9fbdeca5bf055339e276231273e4720911965f2fcdaf239fa6ffe152", size = 14095, upload-time = "2024-12-10T21:22:46.697Z" }
-wheels = [
-    { url = "https://files.pythonhosted.org/packages/59/b3/46c9ec541f30f1a27e1519e2166612c8d909434c70f6fb0ed0bf044c64a5/django_composite_field-2.0.1-py3-none-any.whl", hash = "sha256:46decf22590b29dfd4dcc7810657f1dbf38a845702569c3ea68ef70d7373ce28", size = 16376, upload-time = "2024-12-10T21:22:44.18Z" },
-]
-
-[[package]]
 name = "django-markdownx"
 version = "4.0.11"
 source = { registry = "https://pypi.org/simple" }
@@ -147,7 +132,7 @@ name = "exceptiongroup"
 version = "1.3.2"
 source = { registry = "https://pypi.org/simple" }
 dependencies = [
-    { name = "typing-extensions", marker = "python_full_version < '3.12'" },
+    { name = "typing-extensions", marker = "python_full_version < '3.11'" },
 ]
 sdist = { url = "https://files.pythonhosted.org/packages/85/ac/f882fe3234606340c8729372da0fb98c634b97a560c9d375d9afea21496b/exceptiongroup-1.3.2.tar.gz", hash = "sha256:ca82e69f0cb535fbde934885744b67669a3efddd50fe7bc00d3398839fcaddec", size = 34687, upload-time = "2026-11-19T22:10:16.815Z" }
 wheels = [
