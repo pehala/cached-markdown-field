@@ -1,6 +1,7 @@
 [project]
 name = "cached-markdown-field"
-version = "1.0.0"
+# Placeholder: the release workflow sets the real version from the git tag.
+version = "0.0.0"
 description = "Cached Markdown field for Django and django-markdownx"
 readme = "README.md"
 license = "MIT"

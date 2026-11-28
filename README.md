@@ -141,12 +141,12 @@ uv publish --publish-url https://test.pypi.org/legacy/ --token <testpypi-token>
 You can also pass the token through the `UV_PUBLISH_TOKEN` environment variable. Releasing by tag is preferred, see
 below.
 
-To release, add a `## <version>` section to `CHANGELOG.md`, set the version (`uv version 1.2.3`), commit, then tag
-and push:
+To release, tag the commit with the new version and push the tag. The workflow sets the version from the tag, so
+there is nothing to edit:
 
 ```shell
 git tag 1.2.3 && git push origin 1.2.3
 ```
 
-The release workflow checks that the tag matches the version, runs the tests, publishes to PyPI with trusted
-publishing and creates the GitHub release with the changelog section as its notes.
+The release workflow runs the tests, publishes to PyPI with trusted publishing and creates the GitHub release with
+generated notes.
