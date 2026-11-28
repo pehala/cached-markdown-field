@@ -124,6 +124,23 @@ uv run pytest
 uv run ruff check . && uv run ruff format --check .
 ```
 
+To build the package locally, run `uv build`. It writes the sdist and the wheel to `dist/`:
+
+```shell
+uv build
+```
+
+To publish the built files from your machine, use a PyPI API token (trusted publishing only works in the release
+workflow). Try it on TestPyPI first if you like:
+
+```shell
+uv publish --token <token>
+uv publish --publish-url https://test.pypi.org/legacy/ --token <testpypi-token>
+```
+
+You can also pass the token through the `UV_PUBLISH_TOKEN` environment variable. Releasing by tag is preferred, see
+below.
+
 To release, add a `## <version>` section to `CHANGELOG.md`, set the version (`uv version 1.2.3`), commit, then tag
 and push:
 
